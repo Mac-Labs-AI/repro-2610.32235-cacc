@@ -66,10 +66,7 @@ def wilson(k, n, z=1.96):
 
 
 def main():
-    raw = {}
-    for r in cf.jl_read(W / "raw_samples.jsonl.gz"):
-        ds, eid = r["id"].split("|", 1)
-        raw.setdefault(ds, {})[eid] = r["samples"]
+    raw = cf.load_raw(W)
     gold = {}
     for ds in cf.DATASETS:
         gold[ds] = {e["example_id"]: e for e in cf.jl_read(W / "data" / f"{ds}.jsonl") if e["example_id"] in raw[ds]}

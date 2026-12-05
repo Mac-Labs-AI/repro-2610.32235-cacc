@@ -3,10 +3,10 @@
 (max_containers=1). Intermediate artifacts live on a Modal Volume; the local pipeline (pipeline.py) builds pools and
 analysis on CPU between stages. See README.md for the stage order.
 
-  modal run scripts/modal_app.py::prep
-  modal run scripts/modal_app.py::gen --req raw_requests.jsonl --out raw_samples.jsonl.gz
-  modal run scripts/modal_app.py::train
-  modal run scripts/modal_app.py::score --name pairs_vcand --adapter vcand
+  modal run scripts/modal_app.py --stage prep
+  modal run scripts/modal_app.py --stage gen --req raw_requests.jsonl --out raw_samples.jsonl.gz
+  modal run scripts/modal_app.py --stage train
+  modal run scripts/modal_app.py --stage score --name pairs_vcand --adapter vcand
 """
 import json, os, sys, time
 from pathlib import Path
@@ -70,7 +70,7 @@ def gen(req_file: str, out_file: str, caps: list, limit: int = 0):
     if limit:
         reqs = reqs[:limit]
     t0 = time.time()
-    llm = LLM(GEN_MODEL, revision=GEN_REV, dtype="bfloat16", seed=SEED, max_model_len=2048, gpu_memory_utilization=0.92,
+    llm = LLM(GEN_MODEL, revision=GEN_REV, dtype="bfloat16", seed=SEED, max_model_len=4096, gpu_memory_utilization=0.92,
               enable_prefix_caching=True, generation_config="vllm", max_num_seqs=1024)
     tok = llm.get_tokenizer()
     eos = tok.eos_token_id

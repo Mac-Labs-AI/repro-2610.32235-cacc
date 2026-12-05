@@ -112,3 +112,17 @@ def gold_key(gold, mode):
 def key_of(eid, cand):
     import hashlib
     return f"{eid}\t{hashlib.md5(cand.encode()).hexdigest()}"
+
+
+def load_raw(W):
+    """work/raw_samples.jsonl.gz -> {dataset: {example_id: 16 main samples + 4 extra plain samples}}."""
+    by = collections.defaultdict(dict)
+    for r in jl_read(Path(W) / "raw_samples.jsonl.gz"):
+        ds, eid = r["id"].split("|", 1)
+        if eid.endswith("|x"):
+            ex = by[ds].get(eid[:-2], [])
+            by[ds][eid[:-2]] = ex[:16] + r["samples"]
+        else:
+            ex = by[ds].get(eid, [])
+            by[ds][eid] = r["samples"] + ex[16:]
+    return by

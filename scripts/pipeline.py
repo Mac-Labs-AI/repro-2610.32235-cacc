@@ -55,16 +55,7 @@ def cmd_reqs(limit):
 
 
 def load_raw():
-    by = collections.defaultdict(dict)
-    for r in cf.jl_read(W / "raw_samples.jsonl.gz"):
-        ds, eid = r["id"].split("|", 1)
-        if eid.endswith("|x"):
-            by[ds].setdefault(eid[:-2], [None] * 16)
-            by[ds][eid[:-2]] = by[ds][eid[:-2]][:16] + r["samples"]
-        else:
-            ex = by[ds].get(eid)
-            by[ds][eid] = r["samples"] + (ex[16:] if ex else [])
-    return by
+    return cf.load_raw(W)
 
 
 def cmd_trainsets():
@@ -178,8 +169,8 @@ def cmd_finalize():
     (W / "postgen_stats.json").write_text(json.dumps(gstats, indent=1))
     # ---- scoring pair files
     need = {"vcand": {"hyb6": ["base128", "cacc", "resample4", "base256", "base512", "cacc_bare"], "ded": ["base128", "cacc", "resample4", "base512"]},
-            "vzero": {"hyb6": ["base128", "cacc", "resample4", "base512", "cacc_bare"], "ded": ["base128", "cacc"]},
-            "vrel": {"hyb6": ["base128", "cacc", "resample4", "base512", "cacc_bare"], "ded": ["base128", "cacc"]}}
+            "vzero": {"hyb6": ["base128", "cacc", "resample4"]},
+            "vrel": {"hyb6": ["base128", "cacc", "resample4"]}}
     for v, spec in need.items():
         seen, out = set(), []
         for ds in cf.DATASETS:

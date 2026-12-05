@@ -108,9 +108,10 @@ def main():
                 for name, c in (("paper_base", None), ("paper_cacc", None)):
                     pass
                 for name, k in (("paper_base_11of198", 11), ("paper_cacc_38of198", 38)):
-                    t = binomtest(k, n, 0.25)
-                    chance[name] = {"acc": k / n, "wilson95": wilson(k, n), "p_two_sided_vs_chance_25pct": t.pvalue,
-                                    "p_greater_than_chance": binomtest(k, n, 0.25, alternative="greater").pvalue}
+                    N = 198   # the paper's GPQA Diamond N
+                    t = binomtest(k, N, 0.25)
+                    chance[name] = {"acc": k / N, "wilson95": wilson(k, N), "p_two_sided_vs_chance_25pct": t.pvalue,
+                                    "p_greater_than_chance": binomtest(k, N, 0.25, alternative="greater").pvalue}
                 for c in ("hyb6.base128.vcand", "hyb6.cacc.vcand", "hyb6.base512.vcand", "mv128", "mv512"):
                     if c in rows[0]:
                         v = col(c); k = int(np.nansum(v))
