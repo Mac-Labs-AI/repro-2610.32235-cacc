@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.DS_Store
+._*
+.env
+.env.*
+.venv/
+venv/
+work/
+*.egg-info/
+.cache/
