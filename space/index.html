@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Falsification: Correct but Unselectable (CACC), arXiv 2610.32235</title>
+  <style>
+    :root { --ink:#1a1a1a; --muted:#555; --rule:#ddd; --win:#133d1a; --winbg:#e8f6ea; --bg:#fafafa; }
+    html,body { margin:0; padding:0; background:var(--bg); color:var(--ink); font:16px/1.5 "Source Serif 4", Palatino, "Palatino Linotype", "Times New Roman", serif; }
+    main { max-width: 52rem; margin: 0 auto; padding: 2.2rem 1.2rem 4rem; }
+    h1 { font-size: 1.7rem; line-height: 1.25; margin: 0 0 .4rem; font-weight: 650; }
+    h2 { font-size: 1.15rem; margin: 2rem 0 .6rem; font-weight: 650; }
+    .sub, .note, figcaption { color: var(--muted); font-size: .95rem; }
+    a { color: #123a6b; }
+    .verdict { border: 1px solid #c44; background: #fdf2f2; padding: .9rem 1rem; margin: 1.2rem 0 1.4rem; }
+    .verdict strong { font-size: 1.05rem; }
+    table { border-collapse: collapse; width: 100%; font-size: .92rem; margin: .6rem 0 1rem; background: #fff; }
+    th, td { border: 1px solid var(--rule); padding: .35rem .5rem; text-align: left; vertical-align: top; }
+    th { background: #f0f0f0; font-weight: 600; }
+    td.win { background: var(--winbg); color: var(--win); }
+    .empty { min-height: 4rem; border: 1px dashed #bbb; background: #fff; margin: .4rem 0 1.2rem; }
+    ul { padding-left: 1.2rem; }
+    code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .88em; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Correct but Unselectable (CACC) is a real lift over a truncated 128-token Base, and it loses once generation budget is matched</h1>
+  <p class="sub">Private falsification reproduction of <a href="https://arxiv.org/abs/2610.32235">arXiv 2610.32235</a>. Mackenzie Arevalo, Mac Labs AI. Not one of the five NeurIPS 2026 ML-Intern Repro submissions. Authors’ code pinned at <code>8fdf207</code>.</p>
+
+  <div class="verdict">
+    <strong>Verdict: falsified</strong> (pre-registered rule).
+    CACC beats the paper’s 128-token Base on GSM8K and competition_math (C1 reproduced).
+    Longer token budgets and majority vote over the same samples beat CACC on both sets (C2 failed on both).
+    When the attribution claim collapses against an equal-effort baseline on both numeric sets, the pre-registered rule calls the result falsified.
+    This is a paper and protocol issue, not a bug in the authors’ merge or tagging code.
+  </div>
+
+  <h2>Primary numbers (hyb6 retention, reconstructed vcand verifier)</h2>
+  <p class="note">Paired bootstrap, 10,000 resamples, seed 14251, percentile 95% intervals. Qwen3-1.7B, 16 samples, raw prompt, retained cap 8.</p>
+  <table>
+    <thead><tr><th>Set</th><th>Paper Base → CACC</th><th>Ours Base-128 → CACC</th><th>CACC − Base-128</th></tr></thead>
+    <tbody>
+      <tr><td>GSM8K, N = 1,319</td><td>0.2873 → 0.3632</td><td>38.82% → 48.29%</td><td>+9.48 pp [+6.52, +12.51]</td></tr>
+      <tr><td>competition_math, N = 3,199</td><td>0.1519 → 0.2579</td><td>19.19% → 27.79%</td><td>+8.60 pp [+7.06, +10.13]</td></tr>
+      <tr><td>GPQA Diamond, N = 198</td><td>11/198 (5.6%) → 38/198 (19.2%)</td><td>14/198 (7.1%) → 49/198 (24.7%)</td><td>See chance check. 24.7% is consistent with 25% chance.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Equal-effort arms minus CACC</h2>
+  <p class="note">Positive means the arm beats CACC. Highlighted rows significantly beat CACC on both numeric sets.</p>
+  <table>
+    <thead><tr><th>Arm</th><th>GSM8K</th><th>competition_math</th></tr></thead>
+    <tbody>
+      <tr><td>Base, 256-token budget</td><td class="win">+16.15 pp [+13.04, +19.11]</td><td class="win">+13.44 pp [+11.69, +15.19]</td></tr>
+      <tr><td>Base, 512-token budget</td><td class="win">+17.66 pp [+14.56, +20.77]</td><td class="win">+25.20 pp [+23.23, +27.10]</td></tr>
+      <tr><td>Base + 4 plain resamples (same CACC post-processing)</td><td>−6.29 pp [−9.10, −3.49]</td><td>−8.57 pp [−10.10, −7.06]</td></tr>
+      <tr><td>Majority vote, same 16 samples @128 tokens</td><td>−27.52 pp [−30.55, −24.49]</td><td>−16.97 pp [−18.63, −15.32]</td></tr>
+      <tr><td>Majority vote, same 16 samples @256 tokens</td><td class="win">+24.41 pp [+21.46, +27.29]</td><td class="win">+11.00 pp [+9.32, +12.72]</td></tr>
+      <tr><td>Majority vote, same 16 samples @512 tokens</td><td class="win">+32.83 pp [+30.02, +35.71]</td><td class="win">+34.82 pp [+32.98, +36.67]</td></tr>
+    </tbody>
+  </table>
+  <p>Point estimates, same primary setting. GSM8K: CACC 48.29%, Base-256 64.44%, Base-512 65.96%, majority vote @512 81.12%. competition_math: CACC 27.79%, Base-256 41.23%, Base-512 52.99%, majority vote @512 62.61%. Almost every Base-128 sample is truncated (99.96% GSM8K, 99.97% competition_math, 100% GPQA). Four plain extra samples through the authors’ completion machinery do not beat CACC; a longer budget does.</p>
+
+  <h2>GPQA is at chance</h2>
+  <p>A four-option question has a 25% chance level. The paper’s CACC rate (19.2%) is at or below that line; ours (49/198, 24.7%) has binomial P(≥ 49 | p = 0.25) = 0.560. Majority vote at 512 tokens is 44/198 (22.2%). Fallback letter parsing often returns A or I, and letters E–J appear. Pass@16 at 512 tokens is 60.6%, so coverage exists, but the selected answer is not above chance.</p>
+
+  <h2>Spend and method</h2>
+  <p>Modal spend $3.99 actual (billing report $4.00), cap $7, one preemptible A100 at a time. The paper’s verifier was not released; <code>vcand</code> is a reconstruction (4,046 candidates, 435 positives). Generation used vLLM with a 4096-token context. Full tables, CIs, truncation counts, and the pre-registered rule are in the private GitHub repo and the traces dataset. GPQA question text is not included here.</p>
+
+  <h2>Explainer</h2>
+  <div class="empty" aria-label="Explainer left blank"></div>
+
+  <h2>Takeaway</h2>
+  <div class="empty" aria-label="Takeaway left blank"></div>
+</main>
+</body>
+</html>

@@ -9,3 +9,5 @@ venv/
 work/
 *.egg-info/
 .cache/
+PROGRESS.md
+hf-stage/

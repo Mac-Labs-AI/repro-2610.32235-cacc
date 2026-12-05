@@ -1,0 +1,455 @@
+wrote perq csvs
+
+== gsm8k (N=1319); paper Base 28.7 -> CACC 36.3
+ [hyb6 / vcand] base128=38.8  cacc=48.3  resample4=42.0  base256=64.4  base512=66.0  cacc_bare=45.3  | mv128=20.8  mv256=72.7  mv512=81.1
+     cacc-base128                  +9.48 pp  [+6.52, +12.51]
+     resample4-cacc                -6.29 pp  [-9.10, -3.49]
+     base256-cacc                 +16.15 pp  [+13.04, +19.11]
+     base512-cacc                 +17.66 pp  [+14.56, +20.77]
+     cacc_bare-cacc                -3.03 pp  [-4.47, -1.59]
+     cacc_bare-base128             +6.44 pp  [+3.56, +9.40]
+     mv128-cacc                   -27.52 pp  [-30.55, -24.49]
+     mv256-cacc                   +24.41 pp  [+21.46, +27.29]
+     mv512-cacc                   +32.83 pp  [+30.02, +35.71]
+     cacc.oracle-base128.oracle   +13.34 pp  [+10.46, +16.30]
+ [hyb6 / vzero] base128=17.8  cacc=28.4  resample4=23.4  base256=30.9  base512=33.7  cacc_bare=16.2  | mv128=20.8  mv256=72.7  mv512=81.1
+     cacc-base128                 +10.61 pp  [+8.19, +13.12]
+     resample4-cacc                -5.08 pp  [-7.66, -2.58]
+     base256-cacc                  +2.43 pp  [-0.83, +5.69]
+     base512-cacc                  +5.23 pp  [+1.97, +8.49]
+     cacc_bare-cacc               -12.21 pp  [-14.56, -9.93]
+     cacc_bare-base128             -1.59 pp  [-2.73, -0.53]
+     mv128-cacc                    -7.66 pp  [-10.77, -4.55]
+     mv256-cacc                   +44.28 pp  [+41.17, +47.38]
+     mv512-cacc                   +52.69 pp  [+49.81, +55.65]
+     cacc.oracle-base128.oracle   +13.34 pp  [+10.46, +16.30]
+ [hyb6 / vrel] base128=20.5  cacc=30.2  resample4=25.3  base256=32.5  base512=35.3  cacc_bare=17.8  | mv128=20.8  mv256=72.7  mv512=81.1
+     cacc-base128                  +9.70 pp  [+7.35, +12.05]
+     resample4-cacc                -4.85 pp  [-7.20, -2.50]
+     base256-cacc                  +2.35 pp  [-0.83, +5.61]
+     base512-cacc                  +5.16 pp  [+1.97, +8.34]
+     cacc_bare-cacc               -12.36 pp  [-14.56, -10.31]
+     cacc_bare-base128             -2.65 pp  [-3.94, -1.44]
+     mv128-cacc                    -9.40 pp  [-12.43, -6.37]
+     mv256-cacc                   +42.53 pp  [+39.50, +45.57]
+     mv512-cacc                   +50.95 pp  [+48.07, +53.90]
+     cacc.oracle-base128.oracle   +13.34 pp  [+10.46, +16.30]
+ [ded / vcand] base128=38.7  cacc=45.9  resample4=42.8  base256=58.0  base512=60.3  cacc_bare=45.0  | mv128=20.8  mv256=72.7  mv512=81.1
+     cacc-base128                  +7.13 pp  [+4.47, +9.78]
+     resample4-cacc                -3.03 pp  [-5.61, -0.38]
+     base256-cacc                 +12.13 pp  [+9.10, +15.16]
+     base512-cacc                 +14.48 pp  [+11.52, +17.51]
+     cacc_bare-cacc                -0.91 pp  [-2.88, +1.06]
+     cacc_bare-base128             +6.22 pp  [+4.02, +8.49]
+     mv128-cacc                   -25.09 pp  [-28.05, -22.14]
+     mv256-cacc                   +26.84 pp  [+23.88, +29.87]
+     mv512-cacc                   +35.25 pp  [+32.45, +38.21]
+     cacc.oracle-base128.oracle   +13.87 pp  [+11.37, +16.45]
+ [ded / vzero] base128=15.8  cacc=14.5  resample4=21.0  base256=28.8  base512=31.4  cacc_bare=14.2  | mv128=20.8  mv256=72.7  mv512=81.1
+     cacc-base128                  -1.36 pp  [-2.20, -0.61]
+     resample4-cacc                +6.52 pp  [+4.62, +8.42]
+     base256-cacc                 +14.33 pp  [+11.83, +16.91]
+     base512-cacc                 +16.91 pp  [+14.25, +19.56]
+     cacc_bare-cacc                -0.30 pp  [-0.68, +0.00]
+     cacc_bare-base128             -1.67 pp  [-2.50, -0.91]
+     mv128-cacc                    +6.29 pp  [+3.87, +8.87]
+     mv256-cacc                   +58.23 pp  [+55.42, +61.03]
+     mv512-cacc                   +66.64 pp  [+64.06, +69.29]
+     cacc.oracle-base128.oracle   +13.87 pp  [+11.37, +16.45]
+ [ded / vrel] base128=19.1  cacc=18.0  resample4=23.4  base256=29.3  base512=31.9  cacc_bare=17.3  | mv128=20.8  mv256=72.7  mv512=81.1
+     cacc-base128                  -1.14 pp  [-1.97, -0.30]
+     resample4-cacc                +5.46 pp  [+3.79, +7.13]
+     base256-cacc                 +11.37 pp  [+8.87, +13.87]
+     base512-cacc                 +13.95 pp  [+11.37, +16.53]
+     cacc_bare-cacc                -0.68 pp  [-1.29, -0.15]
+     cacc_bare-base128             -1.82 pp  [-2.73, -0.99]
+     mv128-cacc                    +2.81 pp  [+0.23, +5.38]
+     mv256-cacc                   +54.74 pp  [+51.93, +57.62]
+     mv512-cacc                   +63.15 pp  [+60.42, +65.88]
+     cacc.oracle-base128.oracle   +13.87 pp  [+11.37, +16.45]
+
+== compmath (N=3199); paper Base 15.2 -> CACC 25.8
+ [hyb6 / vcand] base128=19.2  cacc=27.8  resample4=19.2  base256=41.2  base512=53.0  cacc_bare=25.5  | mv128=10.8  mv256=38.8  mv512=62.6
+     cacc-base128                  +8.60 pp  [+7.06, +10.13]
+     resample4-cacc                -8.57 pp  [-10.10, -7.06]
+     base256-cacc                 +13.44 pp  [+11.69, +15.19]
+     base512-cacc                 +25.20 pp  [+23.23, +27.10]
+     cacc_bare-cacc                -2.31 pp  [-3.06, -1.56]
+     cacc_bare-base128             +6.28 pp  [+4.78, +7.78]
+     mv128-cacc                   -16.97 pp  [-18.63, -15.32]
+     mv256-cacc                   +11.00 pp  [+9.32, +12.72]
+     mv512-cacc                   +34.82 pp  [+32.98, +36.67]
+     cacc.oracle-base128.oracle   +12.29 pp  [+10.72, +13.88]
+ [hyb6 / vzero] base128=10.6  cacc=20.6  resample4=13.0  base256=20.3  base512=31.4  cacc_bare=9.6  | mv128=10.8  mv256=38.8  mv512=62.6
+     cacc-base128                  +9.94 pp  [+8.60, +11.35]
+     resample4-cacc                -7.56 pp  [-9.00, -6.22]
+     base256-cacc                  -0.31 pp  [-2.09, +1.44]
+     base512-cacc                 +10.85 pp  [+8.94, +12.72]
+     cacc_bare-cacc               -11.00 pp  [-12.32, -9.72]
+     cacc_bare-base128             -1.06 pp  [-1.78, -0.34]
+     mv128-cacc                    -9.75 pp  [-11.35, -8.13]
+     mv256-cacc                   +18.22 pp  [+16.41, +20.10]
+     mv512-cacc                   +42.04 pp  [+40.14, +43.89]
+     cacc.oracle-base128.oracle   +12.29 pp  [+10.72, +13.88]
+ [hyb6 / vrel] base128=12.7  cacc=20.8  resample4=13.8  base256=20.5  base512=31.5  cacc_bare=10.6  | mv128=10.8  mv256=38.8  mv512=62.6
+     cacc-base128                  +8.03 pp  [+6.69, +9.35]
+     resample4-cacc                -7.00 pp  [-8.41, -5.63]
+     base256-cacc                  -0.22 pp  [-1.91, +1.47]
+     base512-cacc                 +10.78 pp  [+8.97, +12.63]
+     cacc_bare-cacc               -10.16 pp  [-11.38, -8.91]
+     cacc_bare-base128             -2.13 pp  [-2.84, -1.38]
+     mv128-cacc                    -9.94 pp  [-11.53, -8.38]
+     mv256-cacc                   +18.04 pp  [+16.26, +19.85]
+     mv512-cacc                   +41.86 pp  [+39.98, +43.73]
+     cacc.oracle-base128.oracle   +12.29 pp  [+10.72, +13.88]
+ [ded / vcand] base128=17.8  cacc=26.4  resample4=19.6  base256=37.4  base512=48.7  cacc_bare=24.4  | mv128=10.8  mv256=38.8  mv512=62.6
+     cacc-base128                  +8.63 pp  [+7.25, +10.00]
+     resample4-cacc                -6.78 pp  [-8.16, -5.35]
+     base256-cacc                 +11.00 pp  [+9.28, +12.75]
+     base512-cacc                 +22.29 pp  [+20.35, +24.20]
+     cacc_bare-cacc                -1.94 pp  [-2.84, -1.03]
+     cacc_bare-base128             +6.69 pp  [+5.47, +7.91]
+     mv128-cacc                   -15.57 pp  [-17.29, -13.82]
+     mv256-cacc                   +12.41 pp  [+10.75, +14.07]
+     mv512-cacc                   +36.23 pp  [+34.42, +38.04]
+     cacc.oracle-base128.oracle   +12.75 pp  [+11.38, +14.16]
+ [ded / vzero] base128=10.2  cacc=9.9  resample4=12.7  base256=18.9  base512=30.1  cacc_bare=8.9  | mv128=10.8  mv256=38.8  mv512=62.6
+     cacc-base128                  -0.28 pp  [-0.81, +0.25]
+     resample4-cacc                +2.81 pp  [+1.84, +3.78]
+     base256-cacc                  +8.97 pp  [+7.56, +10.38]
+     base512-cacc                 +20.19 pp  [+18.54, +21.85]
+     cacc_bare-cacc                -1.03 pp  [-1.44, -0.66]
+     cacc_bare-base128             -1.31 pp  [-1.88, -0.75]
+     mv128-cacc                    +0.91 pp  [-0.38, +2.19]
+     mv256-cacc                   +28.88 pp  [+27.23, +30.57]
+     mv512-cacc                   +52.70 pp  [+50.89, +54.45]
+     cacc.oracle-base128.oracle   +12.75 pp  [+11.38, +14.16]
+ [ded / vrel] base128=11.9  cacc=11.3  resample4=13.4  base256=18.9  base512=30.1  cacc_bare=10.2  | mv128=10.8  mv256=38.8  mv512=62.6
+     cacc-base128                  -0.66 pp  [-1.16, -0.16]
+     resample4-cacc                +2.16 pp  [+1.22, +3.09]
+     base256-cacc                  +7.63 pp  [+6.22, +8.97]
+     base512-cacc                 +18.82 pp  [+17.13, +20.48]
+     cacc_bare-cacc                -1.09 pp  [-1.53, -0.69]
+     cacc_bare-base128             -1.75 pp  [-2.31, -1.19]
+     mv128-cacc                    -0.47 pp  [-1.75, +0.78]
+     mv256-cacc                   +27.51 pp  [+25.82, +29.20]
+     mv512-cacc                   +51.33 pp  [+49.55, +53.08]
+     cacc.oracle-base128.oracle   +12.75 pp  [+11.38, +14.16]
+
+== gpqa (N=198); paper Base 5.6 -> CACC 19.2
+ [hyb6 / vcand] base128=7.1  cacc=24.7  resample4=13.6  base256=15.2  base512=16.7  cacc_bare=22.7  | mv128=18.2  mv256=21.7  mv512=22.2
+     cacc-base128                 +17.68 pp  [+10.61, +24.75]
+     resample4-cacc               -11.11 pp  [-18.69, -3.54]
+     base256-cacc                  -9.60 pp  [-16.67, -2.02]
+     base512-cacc                  -8.08 pp  [-15.15, -1.01]
+     cacc_bare-cacc                -2.02 pp  [-5.05, +0.51]
+     cacc_bare-base128            +15.66 pp  [+8.59, +22.73]
+     mv128-cacc                    -6.57 pp  [-15.15, +2.53]
+     mv256-cacc                    -3.03 pp  [-11.62, +5.56]
+     mv512-cacc                    -2.53 pp  [-10.61, +5.56]
+     cacc.oracle-base128.oracle   +30.30 pp  [+23.74, +36.87]
+ [hyb6 / vzero] base128=4.5  cacc=22.2  resample4=13.1  base256=10.1  base512=10.1  cacc_bare=7.6  | mv128=18.2  mv256=21.7  mv512=22.2
+     cacc-base128                 +17.68 pp  [+11.62, +23.74]
+     resample4-cacc                -9.09 pp  [-16.17, -1.52]
+     base256-cacc                 -12.12 pp  [-19.19, -5.05]
+     base512-cacc                 -12.12 pp  [-19.19, -5.05]
+     cacc_bare-cacc               -14.65 pp  [-21.72, -8.08]
+     cacc_bare-base128             +3.03 pp  [+1.01, +5.56]
+     mv128-cacc                    -4.04 pp  [-12.12, +4.04]
+     mv256-cacc                    -0.51 pp  [-8.59, +7.58]
+     mv512-cacc                    +0.00 pp  [-7.58, +7.59]
+     cacc.oracle-base128.oracle   +30.30 pp  [+23.74, +36.87]
+ [hyb6 / vrel] base128=7.1  cacc=20.7  resample4=14.6  base256=10.1  base512=10.1  cacc_bare=7.6  | mv128=18.2  mv256=21.7  mv512=22.2
+     cacc-base128                 +13.64 pp  [+7.58, +19.70]
+     resample4-cacc                -6.06 pp  [-13.13, +1.01]
+     base256-cacc                 -10.61 pp  [-17.17, -4.04]
+     base512-cacc                 -10.61 pp  [-17.17, -4.04]
+     cacc_bare-cacc               -13.13 pp  [-19.19, -7.07]
+     cacc_bare-base128             +0.51 pp  [+0.00, +1.52]
+     mv128-cacc                    -2.53 pp  [-10.61, +5.56]
+     mv256-cacc                    +1.01 pp  [-6.57, +8.59]
+     mv512-cacc                    +1.52 pp  [-6.06, +9.09]
+     cacc.oracle-base128.oracle   +30.30 pp  [+23.74, +36.87]
+ [ded / vcand] base128=10.1  cacc=22.2  resample4=18.2  base256=17.2  base512=20.2  cacc_bare=20.7  | mv128=18.2  mv256=21.7  mv512=22.2
+     cacc-base128                 +12.12 pp  [+5.56, +18.69]
+     resample4-cacc                -4.04 pp  [-12.12, +3.54]
+     base256-cacc                  -5.05 pp  [-11.62, +1.52]
+     base512-cacc                  -2.02 pp  [-9.60, +5.05]
+     cacc_bare-cacc                -1.52 pp  [-6.06, +3.03]
+     cacc_bare-base128            +10.61 pp  [+4.55, +16.67]
+     mv128-cacc                    -4.04 pp  [-12.12, +4.04]
+     mv256-cacc                    -0.51 pp  [-8.59, +7.58]
+     mv512-cacc                    +0.00 pp  [-7.07, +7.07]
+     cacc.oracle-base128.oracle   +25.76 pp  [+19.19, +32.32]
+ [ded / vzero] base128=5.6  cacc=10.6  resample4=12.6  base256=10.1  base512=10.1  cacc_bare=7.6  | mv128=18.2  mv256=21.7  mv512=22.2
+     cacc-base128                  +5.05 pp  [+1.01, +9.09]
+     resample4-cacc                +2.02 pp  [-3.54, +8.08]
+     base256-cacc                  -0.51 pp  [-6.06, +5.05]
+     base512-cacc                  -0.51 pp  [-6.57, +5.05]
+     cacc_bare-cacc                -3.03 pp  [-6.57, +0.51]
+     cacc_bare-base128             +2.02 pp  [+0.00, +4.55]
+     mv128-cacc                    +7.58 pp  [+1.52, +14.14]
+     mv256-cacc                   +11.11 pp  [+4.04, +18.18]
+     mv512-cacc                   +11.62 pp  [+5.56, +17.68]
+     cacc.oracle-base128.oracle   +25.76 pp  [+19.19, +32.32]
+ [ded / vrel] base128=4.5  cacc=9.1  resample4=12.6  base256=10.1  base512=10.1  cacc_bare=4.5  | mv128=18.2  mv256=21.7  mv512=22.2
+     cacc-base128                  +4.55 pp  [+1.52, +8.08]
+     resample4-cacc                +3.54 pp  [-1.52, +8.59]
+     base256-cacc                  +1.01 pp  [-4.04, +6.06]
+     base512-cacc                  +1.01 pp  [-4.55, +6.57]
+     cacc_bare-cacc                -4.55 pp  [-7.58, -2.02]
+     cacc_bare-base128             +0.00 pp  [-1.52, +1.52]
+     mv128-cacc                    +9.09 pp  [+2.53, +15.66]
+     mv256-cacc                   +12.63 pp  [+6.06, +19.19]
+     mv512-cacc                   +13.13 pp  [+7.58, +19.19]
+     cacc.oracle-base128.oracle   +25.76 pp  [+19.19, +32.32]
+{
+ "gsm8k": {
+  "samples": 21104,
+  "mean_tokens_to_cap512": 504.6755117513268,
+  "truncated_at_128": 0.9996209249431387,
+  "has_final_answer_marker_at_128": 0.3559988627748294,
+  "strict_sample_accuracy_128": 0.13395564821834724,
+  "classes": {
+   "ended/marker": {
+    "share": 0.0003790750568612585,
+    "n": 8,
+    "acc": 0.75
+   },
+   "truncated/marker": {
+    "share": 0.35561978771796815,
+    "n": 7505,
+    "acc": 0.3020652898067955
+   },
+   "truncated/no-marker": {
+    "share": 0.6440011372251706,
+    "n": 13591,
+    "acc": 0.04076226914870135
+   }
+  },
+  "marker_but_strict_wrong_lenient_right": 5,
+  "base_pool_quality_share": {
+   "complete_attempt": 0.010692124105011934,
+   "fragment": 0.20486873508353223,
+   "partial_solution": 0.7844391408114558
+  },
+  "base128_errors": {
+   "wrong_questions": 807,
+   "share_of_all": 0.6118271417740713,
+   "coverage_lost_but_recoverable_at_512 (oracle128=0, pass@16 at 512=1)": 591,
+   "selector_miss (oracle128=1)": 146,
+   "no_correct_sample_even_at_512": 76,
+   "majority_vote_512_correct": 576
+  }
+ },
+ "compmath": {
+  "samples": 51184,
+  "mean_tokens_to_cap512": 506.2072718036886,
+  "truncated_at_128": 0.9997460143794936,
+  "has_final_answer_marker_at_128": 0.11579790559549859,
+  "strict_sample_accuracy_128": 0.07025633010315724,
+  "classes": {
+   "ended/marker": {
+    "share": 0.0002539856205064083,
+    "n": 13,
+    "acc": 0.6923076923076923
+   },
+   "truncated/marker": {
+    "share": 0.11554391997499218,
+    "n": 5914,
+    "acc": 0.3062225228271897
+   },
+   "truncated/no-marker": {
+    "share": 0.8842020944045014,
+    "n": 45257,
+    "acc": 0.039242548114103895
+   }
+  },
+  "marker_but_strict_wrong_lenient_right": 7,
+  "base_pool_quality_share": {
+   "complete_attempt": 0.0182571640799093,
+   "fragment": 0.18245435708980023,
+   "partial_solution": 0.7992884788302905
+  },
+  "base128_errors": {
+   "wrong_questions": 2585,
+   "share_of_all": 0.8080650203188496,
+   "coverage_lost_but_recoverable_at_512 (oracle128=0, pass@16 at 512=1)": 1520,
+   "selector_miss (oracle128=1)": 437,
+   "no_correct_sample_even_at_512": 653,
+   "majority_vote_512_correct": 1414
+  }
+ },
+ "gpqa": {
+  "samples": 3168,
+  "mean_tokens_to_cap512": 511.9286616161616,
+  "truncated_at_128": 1.0,
+  "has_final_answer_marker_at_128": 0.07449494949494949,
+  "strict_sample_accuracy_128": 0.04450757575757576,
+  "classes": {
+   "truncated/marker": {
+    "share": 0.07449494949494949,
+    "n": 236,
+    "acc": 0.0847457627118644
+   },
+   "truncated/no-marker": {
+    "share": 0.9255050505050505,
+    "n": 2932,
+    "acc": 0.041268758526603
+   }
+  },
+  "marker_but_strict_wrong_lenient_right": 0,
+  "base_pool_quality_share": {
+   "complete_attempt": 0.023989898989898988,
+   "fragment": 0.1167929292929293,
+   "partial_solution": 0.8592171717171717
+  },
+  "base128_errors": {
+   "wrong_questions": 184,
+   "share_of_all": 0.9292929292929293,
+   "coverage_lost_but_recoverable_at_512 (oracle128=0, pass@16 at 512=1)": 82,
+   "selector_miss (oracle128=1)": 33,
+   "no_correct_sample_even_at_512": 77,
+   "majority_vote_512_correct": 36
+  },
+  "letter_parse": {
+   "parsed_any_letter": 0.25220959595959597,
+   "parsed_letter_with_marker": 0.03377525252525253,
+   "parsed_letter_without_marker (fallback)": 0.21843434343434343,
+   "letter_share_among_parsed": {
+    "A": 0.6282853566958698,
+    "B": 0.05506883604505632,
+    "C": 0.058823529411764705,
+    "D": 0.03504380475594493,
+    "E": 0.02127659574468085,
+    "F": 0.015018773466833541,
+    "G": 0.015018773466833541,
+    "H": 0.01877346683354193,
+    "I": 0.15143929912390489,
+    "J": 0.0012515644555694619
+   },
+   "fallback_letter_counts": {
+    "A": 446,
+    "B": 31,
+    "C": 24,
+    "D": 19,
+    "E": 17,
+    "F": 12,
+    "G": 11,
+    "H": 14,
+    "I": 117,
+    "J": 1
+   }
+  }
+ }
+}
+{
+ "n": 198,
+ "gold_letter_counts": {
+  "A": 49,
+  "B": 48,
+  "C": 43,
+  "D": 58
+ },
+ "random_guess_expected": 0.25,
+ "best_constant_letter_acc": 0.29292929292929293,
+ "paper_base_11of198": {
+  "acc": 0.05555555555555555,
+  "wilson95": [
+   0.03130085022660032,
+   0.09672825774717714
+  ],
+  "p_two_sided_vs_chance_25pct": 7.489515879954505e-13,
+  "p_greater_than_chance": 0.9999999999999257
+ },
+ "paper_cacc_38of198": {
+  "acc": 0.1919191919191919,
+  "wilson95": [
+   0.1431376082676703,
+   0.25242802339597087
+  ],
+  "p_two_sided_vs_chance_25pct": 0.05930813676829248,
+  "p_greater_than_chance": 0.9780617051525234
+ },
+ "ours_hyb6.base128.vcand": {
+  "acc": 0.0707070707070707,
+  "k": 14,
+  "wilson95": [
+   0.04258231134761892,
+   0.11517307703614338
+  ],
+  "p_greater_than_chance": 0.9999999999888584
+ },
+ "ours_hyb6.cacc.vcand": {
+  "acc": 0.2474747474747475,
+  "k": 49,
+  "wilson95": [
+   0.19255171249062003,
+   0.31201028067629905
+  ],
+  "p_greater_than_chance": 0.5598834854396679
+ },
+ "ours_hyb6.base512.vcand": {
+  "acc": 0.16666666666666666,
+  "k": 33,
+  "wilson95": [
+   0.12120660579564307,
+   0.22481522518469
+  ],
+  "p_greater_than_chance": 0.9981614549437857
+ },
+ "ours_mv128": {
+  "acc": 0.18181818181818182,
+  "k": 36,
+  "wilson95": [
+   0.1343204258911728,
+   0.24142768549914514
+  ],
+  "p_greater_than_chance": 0.9910418021389016
+ },
+ "ours_mv512": {
+  "acc": 0.2222222222222222,
+  "k": 44,
+  "wilson95": [
+   0.1699108190282207,
+   0.28510737345539017
+  ],
+  "p_greater_than_chance": 0.8375768439057291
+ }
+}
+
+=== gsm8k  N=1319  (hyb6 retention, vcand verifier)
+ paper  Base 28.73 -> CACC 36.32
+ ours   Base 38.82 -> CACC 48.29
+ C1  CACC - Base(128 tok)             +9.48 pp [+6.52, +12.51]
+ C2  Base, 256-token budget                     - CACC  +16.15 pp [+13.04, +19.11]
+ C2  Base, 512-token budget                     - CACC  +17.66 pp [+14.56, +20.77]
+ C2  Base + 4 plain resamples (same machinery)  - CACC   -6.29 pp [-9.10, -3.49]
+ C2  majority vote, same 16 samples @128 tok    - CACC  -27.52 pp [-30.55, -24.49]
+ C2  majority vote, same 16 samples @256 tok    - CACC  +24.41 pp [+21.46, +27.29]
+ C2  majority vote, same 16 samples @512 tok    - CACC  +32.83 pp [+30.02, +35.71]
+     CACC with bare-answer candidates - Base      +6.44 pp [+3.56, +9.40]
+ tokens/question: Base-128 pool 2048; +CACC adds up to 4x160; Base-512 pool 8075
+ -> equal-effort baselines that significantly beat CACC: ['Base, 256-token budget', 'Base, 512-token budget', 'majority vote, same 16 samples @256 tok', 'majority vote, same 16 samples @512 tok']
+
+=== compmath  N=3199  (hyb6 retention, vcand verifier)
+ paper  Base 15.19 -> CACC 25.79
+ ours   Base 19.19 -> CACC 27.79
+ C1  CACC - Base(128 tok)             +8.60 pp [+7.06, +10.13]
+ C2  Base, 256-token budget                     - CACC  +13.44 pp [+11.69, +15.19]
+ C2  Base, 512-token budget                     - CACC  +25.20 pp [+23.23, +27.10]
+ C2  Base + 4 plain resamples (same machinery)  - CACC   -8.57 pp [-10.10, -7.06]
+ C2  majority vote, same 16 samples @128 tok    - CACC  -16.97 pp [-18.63, -15.32]
+ C2  majority vote, same 16 samples @256 tok    - CACC  +11.00 pp [+9.32, +12.72]
+ C2  majority vote, same 16 samples @512 tok    - CACC  +34.82 pp [+32.98, +36.67]
+     CACC with bare-answer candidates - Base      +6.28 pp [+4.78, +7.78]
+ tokens/question: Base-128 pool 2048; +CACC adds up to 4x160; Base-512 pool 8099
+ -> equal-effort baselines that significantly beat CACC: ['Base, 256-token budget', 'Base, 512-token budget', 'majority vote, same 16 samples @256 tok', 'majority vote, same 16 samples @512 tok']
+
+=== gpqa  N=198; chance (4 options) = 25%
+ Base(128)  14/198 =   7.1%   P(>= this | pure guessing) = 1.000
+ CACC       49/198 =  24.7%   P(>= this | pure guessing) = 0.560
+ Base(512)  33/198 =  16.7%   P(>= this | pure guessing) = 0.998
+ MV@512     44/198 =  22.2%   P(>= this | pure guessing) = 0.838
+
+VERDICT INPUTS: C1 reproduced: {'gsm8k': True, 'compmath': True} | C2 (CACC not beaten at equal effort): {'gsm8k': False, 'compmath': False}

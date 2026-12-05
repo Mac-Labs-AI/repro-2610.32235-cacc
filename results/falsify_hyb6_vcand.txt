@@ -1,0 +1,35 @@
+=== gsm8k  N=1319  (hyb6 retention, vcand verifier)
+ paper  Base 28.73 -> CACC 36.32
+ ours   Base 38.82 -> CACC 48.29
+ C1  CACC - Base(128 tok)             +9.48 pp [+6.52, +12.51]
+ C2  Base, 256-token budget                     - CACC  +16.15 pp [+13.04, +19.11]
+ C2  Base, 512-token budget                     - CACC  +17.66 pp [+14.56, +20.77]
+ C2  Base + 4 plain resamples (same machinery)  - CACC   -6.29 pp [-9.10, -3.49]
+ C2  majority vote, same 16 samples @128 tok    - CACC  -27.52 pp [-30.55, -24.49]
+ C2  majority vote, same 16 samples @256 tok    - CACC  +24.41 pp [+21.46, +27.29]
+ C2  majority vote, same 16 samples @512 tok    - CACC  +32.83 pp [+30.02, +35.71]
+     CACC with bare-answer candidates - Base      +6.44 pp [+3.56, +9.40]
+ tokens/question: Base-128 pool 2048; +CACC adds up to 4x160; Base-512 pool 8075
+ -> equal-effort baselines that significantly beat CACC: ['Base, 256-token budget', 'Base, 512-token budget', 'majority vote, same 16 samples @256 tok', 'majority vote, same 16 samples @512 tok']
+
+=== compmath  N=3199  (hyb6 retention, vcand verifier)
+ paper  Base 15.19 -> CACC 25.79
+ ours   Base 19.19 -> CACC 27.79
+ C1  CACC - Base(128 tok)             +8.60 pp [+7.06, +10.13]
+ C2  Base, 256-token budget                     - CACC  +13.44 pp [+11.69, +15.19]
+ C2  Base, 512-token budget                     - CACC  +25.20 pp [+23.23, +27.10]
+ C2  Base + 4 plain resamples (same machinery)  - CACC   -8.57 pp [-10.10, -7.06]
+ C2  majority vote, same 16 samples @128 tok    - CACC  -16.97 pp [-18.63, -15.32]
+ C2  majority vote, same 16 samples @256 tok    - CACC  +11.00 pp [+9.32, +12.72]
+ C2  majority vote, same 16 samples @512 tok    - CACC  +34.82 pp [+32.98, +36.67]
+     CACC with bare-answer candidates - Base      +6.28 pp [+4.78, +7.78]
+ tokens/question: Base-128 pool 2048; +CACC adds up to 4x160; Base-512 pool 8099
+ -> equal-effort baselines that significantly beat CACC: ['Base, 256-token budget', 'Base, 512-token budget', 'majority vote, same 16 samples @256 tok', 'majority vote, same 16 samples @512 tok']
+
+=== gpqa  N=198; chance (4 options) = 25%
+ Base(128)  14/198 =   7.1%   P(>= this | pure guessing) = 1.000
+ CACC       49/198 =  24.7%   P(>= this | pure guessing) = 0.560
+ Base(512)  33/198 =  16.7%   P(>= this | pure guessing) = 0.998
+ MV@512     44/198 =  22.2%   P(>= this | pure guessing) = 0.838
+
+VERDICT INPUTS: C1 reproduced: {'gsm8k': True, 'compmath': True} | C2 (CACC not beaten at equal effort): {'gsm8k': False, 'compmath': False}
