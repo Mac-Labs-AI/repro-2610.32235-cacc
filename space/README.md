@@ -8,4 +8,4 @@ pinned: false
 license: mit
 ---
 
-Private reproduction of arXiv 2610.32235. Not public. Author: Mackenzie Arevalo, Mac Labs AI.
+Reproduction of arXiv 2610.32235. Author: Mackenzie Arevalo, Mac Labs AI.

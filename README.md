@@ -4,12 +4,12 @@
 
 Paper: [arXiv:2610.32235](https://arxiv.org/abs/2610.32235). Authors' code: [drongzzz0/CACC-nips](https://github.com/drongzzz0/CACC-nips), pinned at `8fdf207`.
 
-Private, extra reproduction. It is not one of the five NeurIPS 2026 ML-Intern Repro submissions.
+Extra reproduction. It is not one of the five NeurIPS 2026 ML-Intern Repro submissions.
 
 ## Links
 
-- Hugging Face Space (private): [mackenzietechdocs/repro-2610.32235-cacc](https://huggingface.co/spaces/mackenzietechdocs/repro-2610.32235-cacc)
-- Traces dataset (private): [mackenzietechdocs/repro-2610.32235-cacc-traces](https://huggingface.co/datasets/mackenzietechdocs/repro-2610.32235-cacc-traces)
+- Hugging Face Space: [mackenzietechdocs/repro-2610.32235-cacc](https://huggingface.co/spaces/mackenzietechdocs/repro-2610.32235-cacc)
+- Traces dataset: [mackenzietechdocs/repro-2610.32235-cacc-traces](https://huggingface.co/datasets/mackenzietechdocs/repro-2610.32235-cacc-traces)
 
 ## Verdict: falsified
 

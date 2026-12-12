@@ -26,7 +26,7 @@
 <body>
 <main>
   <h1>Correct but Unselectable (CACC) is a real lift over a truncated 128-token Base, and it loses once generation budget is matched</h1>
-  <p class="sub">Private falsification reproduction of <a href="https://arxiv.org/abs/2610.32235">arXiv 2610.32235</a>. Mackenzie Arevalo, Mac Labs AI. Not one of the five NeurIPS 2026 ML-Intern Repro submissions. Authors’ code pinned at <code>8fdf207</code>.</p>
+  <p class="sub">Falsification reproduction of <a href="https://arxiv.org/abs/2610.32235">arXiv 2610.32235</a>. Mackenzie Arevalo, Mac Labs AI. Not one of the five NeurIPS 2026 ML-Intern Repro submissions. Authors’ code pinned at <code>8fdf207</code>.</p>
 
   <div class="verdict">
     <strong>Verdict: falsified</strong> (pre-registered rule).
@@ -66,7 +66,7 @@
   <p>A four-option question has a 25% chance level. The paper’s CACC rate (19.2%) is at or below that line; ours (49/198, 24.7%) has binomial P(≥ 49 | p = 0.25) = 0.560. Majority vote at 512 tokens is 44/198 (22.2%). Fallback letter parsing often returns A or I, and letters E–J appear. Pass@16 at 512 tokens is 60.6%, so coverage exists, but the selected answer is not above chance.</p>
 
   <h2>Spend and method</h2>
-  <p>Modal spend $3.99 actual (billing report $4.00), cap $7, one preemptible A100 at a time. The paper’s verifier was not released; <code>vcand</code> is a reconstruction (4,046 candidates, 435 positives). Generation used vLLM with a 4096-token context. Full tables, CIs, truncation counts, and the pre-registered rule are in the private GitHub repo and the traces dataset. GPQA question text is not included here.</p>
+  <p>Modal spend $3.99 actual (billing report $4.00), cap $7, one preemptible A100 at a time. The paper’s verifier was not released; <code>vcand</code> is a reconstruction (4,046 candidates, 435 positives). Generation used vLLM with a 4096-token context. Full tables, CIs, truncation counts, and the pre-registered rule are in the GitHub repo and the traces dataset. GPQA question text is not included here.</p>
 
   <h2>Explainer</h2>
   <div class="empty" aria-label="Explainer left blank"></div>
